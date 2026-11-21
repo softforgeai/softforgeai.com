@@ -3,13 +3,15 @@ import { ArrowUpRight, Check } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Badge, Card, Container, IconTile, Section, SectionHeading } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
-import { HeroVisual } from "./HeroVisual";
+import { AuditVisual } from "./AuditVisual";
 import { serviceCategories } from "@/content/services";
 import { projects } from "@/content/projects";
 import { audiences, capabilities, principles, problemsWeSolve, processSteps, techStack } from "@/content/home";
 import { siteConfig } from "@/lib/site";
 
 /* ------------------------------------------------------------------ Hero */
+
+const builtWith = ["Lovable", "Bolt", "Cursor", "Replit", "v0", "Supabase", "Firebase"];
 
 export function Hero() {
   return (
@@ -23,19 +25,21 @@ export function Hero() {
             "radial-gradient(closest-side, color-mix(in oklab, var(--accent) 22%, transparent), transparent)",
         }}
       />
-      <Container className="grid items-center gap-14 pb-20 pt-16 md:pb-28 md:pt-24 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+      <Container className="grid items-center gap-14 pb-20 pt-16 md:pb-28 md:pt-24 lg:grid-cols-[1.05fr_1fr] lg:gap-12 [&>*]:min-w-0">
         <div>
-          <Badge tone="accent">{siteConfig.tagline}</Badge>
+          <p className="inline-flex items-center gap-2 rounded-full border border-line-strong bg-surface/60 px-3 py-1 text-sm text-muted">
+            <span aria-hidden className="size-1.5 rounded-full bg-emerald-400" />
+            For founders &amp; CEOs who built with AI
+          </p>
           <h1
             id="hero-title"
-            className="mt-6 text-[2.6rem] font-semibold leading-[1.02] text-fg sm:text-6xl lg:text-[4.25rem]"
+            className="mt-6 text-[2.5rem] font-semibold leading-[1.04] text-fg sm:text-6xl lg:text-[3.75rem]"
           >
-            You built it with AI.{" "}
-            <span className="text-gradient">We make it production-ready.</span>
+            Take your AI-built app from <span className="text-gradient">prototype to production.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-            We secure, finish, and scale apps built with Lovable, Bolt, Cursor, and Replit, take over stalled
-            projects, and build custom software and AI agents to the same standard. Then we keep them running.
+            Built it with Lovable, Bolt, Cursor, or Replit? Stuck at 80%? We audit it, fix what will break,
+            finish what&apos;s missing, and ship it to production. Then we keep it running.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href={siteConfig.cta.primary.href} size="lg" arrow>
@@ -45,9 +49,22 @@ export function Hero() {
               {siteConfig.cta.secondary.label}
             </ButtonLink>
           </div>
+          <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <span className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-subtle">Works with</span>
+            <ul className="flex flex-wrap gap-2">
+              {builtWith.map((tool) => (
+                <li
+                  key={tool}
+                  className="rounded-md border border-line bg-surface/60 px-2.5 py-1 text-xs font-medium text-muted"
+                >
+                  {tool}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <Reveal delay={0.1}>
-          <HeroVisual />
+          <AuditVisual />
         </Reveal>
       </Container>
     </section>

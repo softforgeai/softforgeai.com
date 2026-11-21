@@ -25,24 +25,24 @@ export function Hero() {
       />
       <Container className="grid items-center gap-14 pb-20 pt-16 md:pb-28 md:pt-24 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
         <div>
-          <Badge tone="accent">AI engineering · Software · Automation</Badge>
+          <Badge tone="accent">{siteConfig.tagline}</Badge>
           <h1
             id="hero-title"
             className="mt-6 text-[2.6rem] font-semibold leading-[1.02] text-fg sm:text-6xl lg:text-[4.25rem]"
           >
-            Engineering Intelligence.{" "}
-            <span className="text-gradient">Building What&apos;s Next.</span>
+            You built it with AI.{" "}
+            <span className="text-gradient">We make it production-ready.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted sm:text-xl">
-            We build intelligent software, AI-powered automation, and scalable digital products that help
-            ambitious businesses move faster and achieve more.
+            We secure, finish, and scale apps built with Lovable, Bolt, Cursor, and Replit, take over stalled
+            projects, and build custom software and AI agents to the same standard. Then we keep them running.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href={siteConfig.cta.primary.href} size="lg" arrow>
               {siteConfig.cta.primary.label}
             </ButtonLink>
-            <ButtonLink href="/services" size="lg" variant="secondary">
-              Explore Our Services
+            <ButtonLink href={siteConfig.cta.secondary.href} size="lg" variant="secondary">
+              {siteConfig.cta.secondary.label}
             </ButtonLink>
           </div>
         </div>
@@ -89,8 +89,8 @@ export function WhatWeDo() {
           <SectionHeading
             id="what-title"
             eyebrow="What we do"
-            title="We turn ambitious ideas into intelligent, production-ready software."
-            description="SoftForge AI combines modern software engineering, applied AI, and business-focused problem-solving. We work as your engineering partner — from the first conversation to launch and beyond."
+            title="AI gets you to a demo. We get you to production."
+            description="AI tools have made building software fast. Running it safely with real users is still an engineering job. SoftForge AI combines AI-accelerated development with the testing, security, and operations discipline that production software needs."
           />
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:col-span-6">
@@ -135,15 +135,15 @@ export function ServicesOverview() {
         <SectionHeading
           id="services-title"
           eyebrow="Our services"
-          title="Three disciplines. One engineering partner."
-          description="AI, product engineering, and cloud infrastructure under one roof, so nothing gets lost between vendors."
+          title="From prototype to production, and beyond."
+          description="Fix what you've built, build what you need, and keep it running, with one engineering partner."
         />
         <ButtonLink href="/services" variant="secondary" arrow className="shrink-0 self-start md:self-auto">
           All services
         </ButtonLink>
       </div>
 
-      <div className="mt-14 grid gap-5 lg:grid-cols-3">
+      <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {serviceCategories.map((category, i) => {
           const Icon = category.icon;
           return (
@@ -213,15 +213,15 @@ export function SelectedWork() {
         <SectionHeading
           id="work-title"
           eyebrow="Selected work"
-          title="The kind of systems we build."
-          description="Demonstration projects that illustrate our approach. Client case studies will be published here as engagements are approved for release."
+          title="Showcase projects."
+          description="Our own projects, built to show exactly how we work. Client case studies will be added as engagements are approved for release."
         />
         <ButtonLink href="/work" variant="secondary" arrow className="shrink-0 self-start md:self-auto">
           View all work
         </ButtonLink>
       </div>
 
-      <div className="mt-14 grid gap-5 md:grid-cols-3">
+      <div className="mt-14 grid gap-5 md:grid-cols-2">
         {projects.map((project, i) => (
           <Reveal key={project.slug} delay={i * 0.08} className="h-full">
             <Link
@@ -229,7 +229,8 @@ export function SelectedWork() {
               className="group flex h-full flex-col rounded-2xl border border-line bg-surface/60 p-7 transition-colors duration-300 hover:border-line-strong hover:bg-surface"
             >
               <div className="flex flex-wrap items-center gap-2">
-                {project.isDemo && <Badge tone="accent">Demonstration</Badge>}
+                {project.isDemo && <Badge tone="accent">Showcase project</Badge>}
+                {project.status === "in-progress" && <Badge>In progress</Badge>}
                 <Badge>{project.industry}</Badge>
               </div>
               <h3 className="mt-6 text-lg font-semibold text-fg">{project.title}</h3>

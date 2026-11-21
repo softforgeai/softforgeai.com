@@ -3,13 +3,13 @@ import { PageHeader } from "@/components/sections/PageHeader";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Badge, Container } from "@/components/ui/Section";
 import { Reveal } from "@/components/ui/Reveal";
-import { projects } from "@/content/projects";
+import { projects, type Project } from "@/content/projects";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   title: "Our Work",
   description:
-    "Examples of the AI and software systems SoftForge AI builds: document intelligence, AI customer support agents, and intelligent workflow automation.",
+    "SoftForge AI showcase projects: an AI-built CRM taken to production, and a production-grade AI support agent with evaluations and monitoring.",
   path: "/work",
 });
 
@@ -20,17 +20,16 @@ export default function WorkPage() {
     <>
       <PageHeader
         eyebrow="Our work"
-        title="Systems that solve real problems."
-        description="A look at the kinds of AI and software solutions we design and build — the problem, our approach, and the technology behind it."
+        title="How we take software to production."
+        description="Our own showcase projects, documented end to end: the problem, what we built or fixed, and how we tested, secured, and monitored it."
       >
         {hasDemos && (
           <p className="flex max-w-2xl items-start gap-3 rounded-xl border border-accent/25 bg-accent/5 p-4 text-sm leading-relaxed text-muted">
             <Info aria-hidden className="mt-0.5 size-4 shrink-0 text-accent-fg" />
             <span>
-              Projects marked <strong className="font-medium text-fg">Demonstration</strong> are illustrative
-              concepts showing our approach. They are not client engagements, and their outcomes are intended
-              goals rather than measured results. Client case studies will be added once approved for
-              publication.
+              Projects marked <strong className="font-medium text-fg">Showcase project</strong> are SoftForge
+              AI&apos;s own builds, not client engagements. Results are added as each project ships. Client case
+              studies will be added once approved for publication.
             </span>
           </p>
         )}
@@ -48,7 +47,8 @@ export default function WorkPage() {
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-mono text-xs text-subtle">{String(index + 1).padStart(2, "0")}</span>
-                    {project.isDemo && <Badge tone="accent">Demonstration</Badge>}
+                    {project.isDemo && <Badge tone="accent">Showcase project</Badge>}
+                    {project.status === "in-progress" && <Badge>In progress</Badge>}
                     <Badge>{project.industry}</Badge>
                   </div>
                   <h2
@@ -58,6 +58,7 @@ export default function WorkPage() {
                     {project.title}
                   </h2>
                   <p className="mt-3 max-w-2xl text-muted">{project.summary}</p>
+                  <ProjectLinks project={project} />
                 </div>
               </header>
 
@@ -81,7 +82,7 @@ export default function WorkPage() {
                     ))}
                   </ul>
                   <h3 className="mt-8 font-mono text-xs uppercase tracking-[0.16em] text-subtle">
-                    {project.isDemo ? "Intended business impact" : "Business impact"}
+                    {project.status === "in-progress" ? "What we'll measure" : "Results"}
                   </h3>
                   <ul className="mt-4 space-y-3">
                     {project.impact.map((item) => (
@@ -106,5 +107,30 @@ export default function WorkPage() {
         description="Have a similar challenge? We'd love to hear about it and explore how we can help."
       />
     </>
+  );
+}
+
+function ProjectLinks({ project }: { project: Project }) {
+  const links = [
+    { label: "Live demo", href: project.liveUrl },
+    { label: "2-min walkthrough", href: project.videoUrl },
+    { label: "Source code", href: project.repoUrl },
+  ].filter((l): l is { label: string; href: string } => Boolean(l.href));
+  if (links.length === 0) return null;
+  return (
+    <ul className="mt-5 flex flex-wrap gap-2">
+      {links.map((l) => (
+        <li key={l.label}>
+          <a
+            href={l.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex rounded-full border border-line-strong px-3.5 py-1.5 text-sm text-fg transition-colors hover:border-fg/30"
+          >
+            {l.label} ↗
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 }

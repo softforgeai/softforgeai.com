@@ -10,11 +10,12 @@ import { services } from "@/content/services";
 import { servicesSchema } from "@/lib/structured-data";
 import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
+import { servicePath } from "@/content/service-pages";
 
 export const metadata = pageMetadata({
-  title: "AI Engineering, SaaS & Software Development Services",
+  title: "Prototype to Production, Software Development & AI Agent Services",
   description:
-    "AI agent development, business automation, custom software, SaaS development, cloud & DevOps, and AI integration consulting for startups and growing businesses.",
+    "Make your AI-built app production-ready, build custom software and SaaS with AI-accelerated engineering, develop AI agents, and keep it all maintained.",
   path: "/services",
 });
 
@@ -24,8 +25,8 @@ export default function ServicesPage() {
       <JsonLd data={servicesSchema()} />
       <PageHeader
         eyebrow="Services"
-        title="Engineering services for intelligent products."
-        description="From AI agents and automation to SaaS platforms and cloud infrastructure, we design, build, and scale software that solves real business problems."
+        title="Production-ready software, built fast with AI."
+        description="We fix and harden AI-built apps, build new software and AI agents to production standards, and keep everything running month after month."
       >
         <nav aria-label="Services on this page">
           <ul className="flex flex-wrap gap-2">
@@ -70,14 +71,14 @@ export default function ServicesPage() {
                         {service.title}
                       </h2>
                       <p className="mt-5 leading-relaxed text-muted">{service.summary}</p>
-                      <ButtonLink
-                        href={`/contact?service=${service.id}`}
-                        variant="secondary"
-                        arrow
-                        className="mt-8"
-                      >
-                        {siteConfig.cta.secondary.label}
-                      </ButtonLink>
+                      <div className="mt-8 flex flex-wrap gap-3">
+                        <ButtonLink href={servicePath(service.id)} arrow>
+                          Learn more
+                        </ButtonLink>
+                        <ButtonLink href={`/contact?service=${service.id}`} variant="secondary">
+                          {siteConfig.cta.secondary.label}
+                        </ButtonLink>
+                      </div>
                     </div>
                   </div>
 

@@ -1,10 +1,11 @@
 /**
  * Portfolio entries.
  *
- * IMPORTANT: entries with `isDemo: true` are demonstration concepts that show
- * the kind of systems SoftForge AI builds. They are NOT client engagements and
- * must stay labelled as such. When real client work is approved for
- * publication, add it here with `isDemo: false` and real, verified outcomes.
+ * IMPORTANT: entries with `isDemo: true` are SoftForge AI's own showcase
+ * projects, not client engagements, and must stay labelled as such. Their
+ * `impact` lines are goals until the project ships; replace them with measured
+ * results (test coverage, audit score, load times) once they're real.
+ * Add `liveUrl` / `videoUrl` / `repoUrl` as soon as each one is deployed.
  */
 
 export type Project = {
@@ -12,67 +13,55 @@ export type Project = {
   title: string;
   industry: string;
   isDemo: boolean;
+  /** "in-progress" shows a badge until the project is deployed. */
+  status: "in-progress" | "live";
   summary: string;
   problem: string;
   solution: string;
   technologies: string[];
-  /** For demos these are intended outcomes, not measured results. */
   impact: string[];
+  liveUrl?: string;
+  videoUrl?: string;
+  repoUrl?: string;
 };
 
 export const projects: Project[] = [
   {
-    slug: "ai-document-intelligence",
-    title: "AI Document Intelligence Platform",
-    industry: "Finance & Operations",
+    slug: "leadforge-rescue",
+    title: "LeadForge: an AI-built CRM, taken to production",
+    industry: "Prototype to Production",
     isDemo: true,
+    status: "in-progress",
     summary:
-      "Turning unstructured documents into validated, structured data that flows straight into business systems.",
+      "A lead-management app generated with an AI app builder, then audited and hardened. A before-and-after case study of what we fix.",
     problem:
-      "Operations teams manually read invoices, contracts, and forms, then re-key the data into accounting and ERP systems. The work is slow, repetitive, and prone to errors.",
+      "AI app builders produce working demos quickly, but the result typically ships with open database rules, keys exposed in the browser, no input validation, no tests, slow queries, and no monitoring. That's fine for a demo and dangerous with real customer data.",
     solution:
-      "A document pipeline that classifies incoming files, extracts key fields with an LLM, validates them against business rules, and routes low-confidence results to a human reviewer before syncing to downstream systems.",
-    technologies: ["Next.js", "Python", "FastAPI", "LLM APIs", "PostgreSQL", "pgvector", "AWS"],
+      "We generated a lead capture and nurturing CRM with an AI app builder exactly as a founder would, then ran our production-readiness audit on it. We fixed authentication and row-level security, moved secrets server-side, added validation and rate limiting, fixed the schema and slow queries, wrote end-to-end tests for critical flows, and set up CI/CD, error tracking, and backups.",
+    technologies: ["Next.js", "TypeScript", "Supabase / PostgreSQL", "Playwright", "GitHub Actions", "Sentry", "Vercel"],
     impact: [
-      "Reduce manual data entry",
-      "Human review focused only on uncertain cases",
-      "Full audit trail for every extracted field",
+      "Documented before/after audit score",
+      "Critical security issues closed, with proof",
+      "Automated tests on every critical user flow",
     ],
   },
   {
-    slug: "ai-customer-support-agent",
-    title: "AI Customer Support Agent",
-    industry: "SaaS & E-commerce",
+    slug: "support-agent",
+    title: "Relay: a production-grade AI support agent",
+    industry: "AI Agents",
     isDemo: true,
+    status: "in-progress",
     summary:
-      "An assistant that resolves routine questions instantly and hands complex cases to people with full context.",
+      "A support agent that answers from a company's own docs with citations, escalates to a human, and is measured by an evaluation suite on every change.",
     problem:
-      "Support teams answer the same questions repeatedly, response times suffer during peak periods, and customers wait for answers that already exist in the help centre.",
+      "Most AI support bots are demos: they make up answers, can't say \"I don't know\", have no cost controls, and nobody can tell whether a prompt change made them better or worse.",
     solution:
-      "A retrieval-augmented support agent grounded in the help centre, product docs, and order data. It answers with cited sources, takes safe actions via APIs, and escalates to a human agent inside the existing helpdesk.",
-    technologies: ["TypeScript", "Node.js", "RAG", "LLM APIs", "Vector database", "Helpdesk APIs"],
+      "An embeddable chat agent grounded in a business's help docs using retrieval-augmented generation. It cites its sources, refuses out-of-scope questions, and hands off to a human with the full conversation. An admin dashboard shows conversations, cost per conversation, and escalation rate. An evaluation suite runs in CI and blocks changes that reduce answer accuracy.",
+    technologies: ["Next.js", "TypeScript", "Claude API", "PostgreSQL + pgvector", "Evaluation suite in CI", "Vercel"],
     impact: [
-      "Faster first responses, around the clock",
-      "Agents freed for complex conversations",
-      "Answers grounded in approved content",
-    ],
-  },
-  {
-    slug: "intelligent-workflow-automation",
-    title: "Intelligent Business Workflow Automation",
-    industry: "Professional Services",
-    isDemo: true,
-    summary:
-      "Connecting CRM, email, and internal tools into automated workflows with AI handling the judgement calls.",
-    problem:
-      "Lead intake, qualification, onboarding, and reporting depend on people copying information between tools, so work slips through the cracks and visibility is poor.",
-    solution:
-      "An orchestration layer that listens for events across CRM, email, and forms, uses AI to classify and summarise requests, triggers the right workflow, and reports status in a single dashboard.",
-    technologies: ["Next.js", "Node.js", "Workflow engine", "LLM APIs", "CRM integrations", "PostgreSQL"],
-    impact: [
-      "Consistent, repeatable processes",
-      "Fewer manual hand-offs between tools",
-      "Real-time visibility into pipeline status",
+      "Answers grounded in approved sources, with citations",
+      "Measured accuracy on a fixed test set",
+      "Cost per conversation tracked",
     ],
   },
 ];

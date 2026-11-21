@@ -8,7 +8,7 @@ import { siteConfig, isDev } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "Contact — Start Your Project",
   description:
-    "Tell us about your AI, software, or SaaS project. SoftForge AI works with startups and growing businesses in the US, UK, Canada, Australia, and Europe.",
+    "Get your AI-built app production-ready, or start a software or AI agent project. Send us a link or a short description and we'll get back to you.",
   path: "/contact",
 });
 
@@ -40,8 +40,8 @@ export default function ContactPage() {
             Let&apos;s build together.
           </h1>
           <p className="mt-6 text-lg leading-relaxed text-muted">
-            Tell us about your idea, product, or the process you want to automate. We&apos;ll get back to you
-            to discuss how we can help.
+            Share a link to your app, or tell us about the software or AI agent you need. We&apos;ll get
+            back to you with honest next steps.
           </p>
 
           <ol className="mt-12 space-y-6">
@@ -75,7 +75,7 @@ export default function ContactPage() {
                   </a>
                 </li>
               ) : (
-                <Placeholder label="Business email placeholder — set NEXT_PUBLIC_CONTACT_EMAIL" />
+                <Placeholder label="Business email placeholder — set CONTACT.email in src/constants" />
               )}
               {linkedin ? (
                 <li>
@@ -90,7 +90,7 @@ export default function ContactPage() {
                   </a>
                 </li>
               ) : (
-                <Placeholder label="LinkedIn placeholder — set NEXT_PUBLIC_LINKEDIN_URL" />
+                <Placeholder label="LinkedIn placeholder — set CONTACT.linkedin in src/constants" />
               )}
               {calendarUrl ? (
                 <li>
@@ -105,7 +105,7 @@ export default function ContactPage() {
                   </a>
                 </li>
               ) : (
-                <Placeholder label="Calendar booking (optional) — set NEXT_PUBLIC_CALENDAR_URL" />
+                <Placeholder label="Calendar booking (optional) — set CONTACT.calendarUrl in src/constants" />
               )}
             </ul>
           </div>

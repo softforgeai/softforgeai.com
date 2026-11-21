@@ -61,7 +61,7 @@ export function renderOgImage() {
             Building What&apos;s Next.
           </div>
           <div style={{ display: "flex", marginTop: 32, fontSize: 28, color: "#9CA8B8" }}>
-            AI engineering · Custom software · SaaS · Cloud
+            Prototype to production · Custom software · AI agents
           </div>
         </div>
         <div style={{ display: "flex", fontSize: 24, color: "#7D8899" }}>{siteConfig.domain}</div>

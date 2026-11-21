@@ -14,18 +14,19 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — AI Software Development & Automation Company`,
+    default: `${siteConfig.name} — AI Prototype to Production & Software Development`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [
-    "AI software development company",
-    "AI automation agency",
-    "AI agent development",
-    "custom SaaS development",
-    "AI integration services",
-    "software development company",
+    "make lovable app production ready",
+    "fix AI generated code",
+    "vibe coded app to production",
+    "AI app security audit",
+    "AI-accelerated software development",
+    "custom AI agent development",
+    "software maintenance plans",
   ],
   alternates: { canonical: "/" },
   openGraph: {

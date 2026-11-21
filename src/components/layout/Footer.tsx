@@ -36,7 +36,7 @@ export function Footer() {
               ) : (
                 isDev && (
                   <li className="rounded-md border border-dashed border-line-strong px-2 py-1 font-mono text-xs text-subtle">
-                    Email placeholder — set NEXT_PUBLIC_CONTACT_EMAIL
+                    Email placeholder — set CONTACT.email in src/constants
                   </li>
                 )
               )}
@@ -55,7 +55,7 @@ export function Footer() {
               ) : (
                 isDev && (
                   <li className="rounded-md border border-dashed border-line-strong px-2 py-1 font-mono text-xs text-subtle">
-                    LinkedIn placeholder — set NEXT_PUBLIC_LINKEDIN_URL
+                    LinkedIn placeholder — set CONTACT.linkedin in src/constants
                   </li>
                 )
               )}

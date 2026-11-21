@@ -11,7 +11,7 @@ import { siteConfig } from "@/lib/site";
 export const metadata = pageMetadata({
   title: "About Us",
   description:
-    "SoftForge AI brings together software engineering, artificial intelligence, and thoughtful product development to help businesses turn ambitious ideas into scalable solutions.",
+    "SoftForge AI combines AI-accelerated development with production engineering discipline to help founders and businesses ship software that holds up with real users.",
   path: "/about",
 });
 
@@ -41,8 +41,8 @@ export default function AboutPage() {
     <>
       <PageHeader
         eyebrow="About SoftForge AI"
-        title="Technology should create opportunities."
-        description="We're an AI-powered software engineering company helping startups and growing businesses build intelligent products, automate operations, and scale with confidence."
+        title="Fast to build. Built to last."
+        description="We're a software engineering company that uses AI to move fast, and engineering discipline to make sure what we ship holds up with real users."
       />
 
       <Section labelledBy="vision-title">
@@ -52,16 +52,17 @@ export default function AboutPage() {
           </div>
           <div className="space-y-6 text-lg leading-relaxed text-muted lg:col-span-8">
             <p className="text-2xl leading-snug text-fg sm:text-3xl">
-              At SoftForge AI, we believe technology should do more than solve problems. It should create
-              opportunities.
+              AI has made it possible for anyone to build software. It hasn&apos;t made it safe to run.
             </p>
             <p>
-              We bring together modern software engineering, artificial intelligence, and thoughtful product
-              development to help businesses turn ambitious ideas into practical, scalable solutions.
+              Founders now ship working prototypes in days with tools like Lovable, Bolt, and Cursor. Then
+              real users arrive, and the gaps show: exposed data, no tests, no monitoring, code nobody can
+              safely change.
             </p>
             <p>
-              Our approach is simple: understand the problem, engineer the right solution, and build
-              technology that creates lasting value.
+              SoftForge AI exists to close that gap. We use the same AI tools to build quickly, and apply the
+              testing, security, and operations practices that production software needs, for the apps you
+              bring us and the ones we build for you.
             </p>
           </div>
         </div>

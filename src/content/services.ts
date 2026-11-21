@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Bot, Code, Cloud, Layers, Compass } from "lucide-react";
+import { Bot, Code, LifeBuoy, ShieldCheck, TrendingUp } from "lucide-react";
 
 /* -------------------------------------------------------------------------- */
 /*  Primary service categories (used on the homepage)                         */
@@ -16,62 +16,89 @@ export type ServiceCategory = {
 
 export const serviceCategories: ServiceCategory[] = [
   {
-    id: "ai-engineering",
-    title: "AI Engineering & Automation",
+    id: "prototype-to-production",
+    title: "AI Prototype to Production",
     description:
-      "We build intelligent AI-powered systems that automate repetitive operations, improve customer experiences, and help businesses operate more efficiently.",
-    icon: Bot,
-    href: "/services#ai-engineering",
+      "Built your app with Lovable, Bolt, Cursor, Replit, or v0? We audit, fix, and harden it so it survives real users, real data, and real traffic.",
+    icon: ShieldCheck,
+    href: "/services/prototype-to-production",
     offerings: [
-      "AI Agents & Agentic Workflows",
-      "AI Customer Support Automation",
-      "AI Voice Agents",
-      "Retrieval-Augmented Generation (RAG)",
-      "LLM Integration",
-      "Business Process Automation",
-      "CRM & Third-Party Integrations",
-      "Document Intelligence & Extraction",
+      "Production-readiness audit",
+      "Security & data-access fixes",
+      "Automated tests & CI/CD",
+      "Database & performance fixes",
+      "Monitoring, logging & backups",
+      "Deployment you control",
+    ],
+  },
+  {
+    id: "finish-and-scale",
+    title: "Finish & Scale Stalled Products",
+    description:
+      "Started a product with AI tools, a freelancer, or an agency, and it's stuck? We take over, finish the features, and get it ready to scale.",
+    icon: TrendingUp,
+    href: "/services/finish-and-scale",
+    offerings: [
+      "Codebase takeover & assessment",
+      "Finish half-built features",
+      "Fix the bugs AI tools keep reintroducing",
+      "Scale architecture & database",
+      "Launch to real customers",
+      "Clear roadmap & weekly demos",
     ],
   },
   {
     id: "custom-software",
-    title: "Custom Software & SaaS Development",
+    title: "AI-Accelerated Software Development",
     description:
-      "From initial concepts to production-ready platforms, we engineer scalable software products that solve real business challenges.",
+      "Custom web apps, SaaS products, and MVPs built quickly with AI-assisted engineering, and held to production standards from day one.",
     icon: Code,
-    href: "/services#custom-software",
+    href: "/services/custom-software-development",
     offerings: [
-      "Custom Web Application Development",
-      "SaaS Platform Development",
-      "MVP Development",
-      "Backend & API Engineering",
-      "Full-Stack Application Development",
-      "Mobile Application Development",
-      "Database Architecture",
-      "System Integration",
+      "Custom web applications",
+      "SaaS & MVP development",
+      "Backend & API engineering",
+      "Integrations with your tools",
+      "Typed code, tests & code review",
+      "Cloud deployment",
     ],
   },
   {
-    id: "cloud-devops",
-    title: "Cloud & Engineering Solutions",
+    id: "ai-agents",
+    title: "AI Agents & Automation",
     description:
-      "We help businesses build, deploy, maintain, and scale reliable technology infrastructure.",
-    icon: Cloud,
-    href: "/services#cloud-devops",
+      "AI agents and workflows designed around your business: support, documents, lead handling, and internal knowledge, with guardrails and human review.",
+    icon: Bot,
+    href: "/services/ai-agents-automation",
     offerings: [
-      "Cloud Infrastructure",
-      "DevOps & CI/CD",
-      "Microservices Architecture",
-      "System Modernization",
-      "Performance Optimization",
-      "Application Maintenance",
-      "Technical Consulting",
+      "AI agents & agentic workflows",
+      "Support & knowledge assistants (RAG)",
+      "Document processing & extraction",
+      "CRM & workflow automation",
+      "Evaluation & guardrails",
+      "Cost & usage monitoring",
+    ],
+  },
+  {
+    id: "maintenance",
+    title: "Ongoing Development & Maintenance",
+    description:
+      "A monthly engineering partner for your product: fixes, updates, monitoring, and new features, without hiring a full-time team.",
+    icon: LifeBuoy,
+    href: "/services/software-maintenance",
+    offerings: [
+      "Monitoring & incident response",
+      "Bug fixes & dependency updates",
+      "Security patches",
+      "New features each month",
+      "Performance & cost reviews",
+      "Direct access to your engineer",
     ],
   },
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  Detailed services (used on /services)                                     */
+/*  Detailed services (used on /services and /services/[slug])                */
 /* -------------------------------------------------------------------------- */
 
 export type ServiceDetail = {
@@ -87,202 +114,199 @@ export type ServiceDetail = {
 
 export const services: ServiceDetail[] = [
   {
-    id: "ai-engineering",
-    eyebrow: "01 — AI Engineering & Automation",
-    title: "AI systems that do real work",
-    icon: Bot,
+    id: "prototype-to-production",
+    eyebrow: "01 — AI Prototype to Production",
+    title: "You built it with AI. We make it production-ready.",
+    icon: ShieldCheck,
     summary:
-      "We design and build AI agents, retrieval systems, and automated workflows that plug into the tools your team already uses. The focus is on reliability: clear scope, measurable behaviour, guardrails, and human oversight where it matters.",
+      "AI app builders get you to a working demo fast. Real users bring security holes, slow pages, lost data, and bugs nobody can trace. We find what will break, fix it in priority order, and leave you with tests, monitoring, and a deploy pipeline you own.",
     problems: [
-      "Teams spend hours on repetitive, rules-based work",
-      "Support queues grow faster than headcount",
-      "Knowledge is scattered across documents, tickets, and inboxes",
-      "AI pilots that never make it to production",
+      "Database rules or API keys that expose user data",
+      "The app breaks or slows down as users arrive",
+      "Every change breaks something else, and there are no tests",
+      "No error tracking, backups, or way to roll back",
+      "The code is too tangled for the AI tool, or a new developer, to keep extending",
     ],
     capabilities: [
-      "AI agents & agentic workflows",
-      "Customer support automation",
-      "AI voice agents",
-      "Retrieval-augmented generation (RAG)",
-      "LLM integration & prompt engineering",
-      "Document intelligence & extraction",
-      "Evaluation, monitoring & guardrails",
-      "CRM & third-party integrations",
+      "Production-readiness audit with a scored report",
+      "Authentication, authorization & row-level security fixes",
+      "Secrets management & input validation",
+      "Automated tests on critical user flows",
+      "CI/CD with preview environments",
+      "Database schema, indexing & query fixes",
+      "Error tracking, logging, uptime & backups",
+      "Refactoring for maintainability",
     ],
     useCases: [
       {
-        title: "Support triage and resolution",
+        title: "Pre-launch hardening",
         description:
-          "An agent that answers common questions from your knowledge base, drafts replies, and escalates edge cases to a human with full context.",
+          "Your MVP works in demos and you're about to invite real users or investors. We close the security and reliability gaps first.",
       },
       {
-        title: "Document processing",
+        title: "Post-launch rescue",
         description:
-          "Extract structured data from invoices, contracts, or forms and push it into your systems with validation and review steps.",
+          "Users are reporting bugs, the app is slow, or something leaked. We stabilise it fast, then fix the root causes.",
       },
       {
-        title: "Internal knowledge assistant",
+        title: "Hand-off from AI tools",
         description:
-          "A secure assistant that answers questions grounded in your company documents, with sources cited.",
+          "The AI builder has hit its limits. We move the code to a clean repository and a proper workflow your team can keep building on.",
+      },
+    ],
+  },
+  {
+    id: "finish-and-scale",
+    eyebrow: "02 — Finish & Scale Stalled Products",
+    title: "Your product is 80% done. We finish it.",
+    icon: TrendingUp,
+    summary:
+      "Many CEOs and founders now start products themselves with AI tools, or with a freelancer or agency, and get stuck: the last features never land, every fix breaks something else, or the app can't handle growth. We take over the codebase, stabilise it, finish what's missing, and ship it to production, with a clear plan and weekly demos.",
+    problems: [
+      "The project has been \"almost done\" for months",
+      "AI tools go in circles and break working features",
+      "The original developer or agency has disappeared",
+      "The app slows down or fails as users and data grow",
+      "You can't tell how much work is really left",
+    ],
+    capabilities: [
+      "Codebase takeover & technical assessment",
+      "Honest estimate of what's left",
+      "Finishing incomplete features",
+      "Refactoring tangled code safely",
+      "Scaling database, background jobs & caching",
+      "Payments, email & third-party integrations",
+      "Tests, CI/CD & monitoring",
+      "Launch support",
+    ],
+    useCases: [
+      {
+        title: "CEO-built prototype",
+        description:
+          "You built the first version yourself with AI tools to prove the idea. We turn it into a product your customers can rely on.",
+      },
+      {
+        title: "Abandoned agency project",
+        description:
+          "Your developer or agency left a half-finished codebase. We assess it, keep what's good, and get it shipped.",
+      },
+      {
+        title: "Scaling past the first users",
+        description:
+          "It worked for 50 users but not 5,000. We fix the bottlenecks so growth doesn't take the app down.",
       },
     ],
   },
   {
     id: "custom-software",
-    eyebrow: "02 — Custom Software Development",
-    title: "Software built around how you operate",
+    eyebrow: "03 — AI-Accelerated Software Development",
+    title: "Faster builds. Production standards.",
     icon: Code,
     summary:
-      "When off-the-shelf tools stop fitting, we build web and mobile applications tailored to your workflows, with clean architecture that your team can own and extend.",
+      "We use AI-assisted engineering to deliver custom software in a fraction of the traditional time, while engineering review, typed code, automated tests, and CI/CD keep it maintainable long after launch.",
     problems: [
       "Critical processes run on spreadsheets and manual hand-offs",
+      "A product idea needs to reach users quickly without piling up technical debt",
       "Existing tools don't integrate with each other",
-      "Legacy systems slow down every new feature",
-      "No in-house team to design and build a new product",
+      "No in-house team to design and build the product",
     ],
     capabilities: [
       "Custom web applications",
-      "Full-stack development",
+      "SaaS & MVP development",
+      "Multi-tenant architecture, auth & billing",
       "Backend & API engineering",
-      "Mobile applications",
-      "Database architecture",
-      "System integration",
-    ],
-    useCases: [
-      {
-        title: "Internal operations platforms",
-        description:
-          "Replace fragmented spreadsheets with a single application for scheduling, approvals, reporting, or inventory.",
-      },
-      {
-        title: "Customer portals",
-        description:
-          "Give your customers a secure place to manage accounts, orders, documents, and support.",
-      },
-      {
-        title: "Integration layers",
-        description:
-          "Connect CRMs, ERPs, payment providers, and internal tools through well-documented APIs.",
-      },
-    ],
-  },
-  {
-    id: "saas-development",
-    eyebrow: "03 — SaaS Development",
-    title: "From MVP to scalable SaaS platform",
-    icon: Layers,
-    summary:
-      "We help founders validate ideas quickly and grow them into dependable products — multi-tenant architecture, billing, authentication, analytics, and the AI features that set your product apart.",
-    problems: [
-      "Need to launch an MVP quickly without accumulating technical debt",
-      "Product is outgrowing its original architecture",
-      "Adding AI features to an existing product",
-      "Lacking senior engineering leadership",
-    ],
-    capabilities: [
-      "MVP scoping & development",
-      "Multi-tenant SaaS architecture",
-      "Authentication, roles & permissions",
-      "Subscription billing integration",
-      "Product analytics & dashboards",
-      "AI-powered product features",
+      "Integrations (CRM, payments, email, internal tools)",
+      "Cloud deployment (AWS, GCP, Vercel)",
     ],
     useCases: [
       {
         title: "Founder MVPs",
         description:
-          "A focused first version that gets your product in front of real users, built on foundations that can scale.",
+          "A focused first version in front of real users in weeks, on foundations that won't need a rewrite.",
       },
       {
-        title: "AI feature layer",
+        title: "Internal operations platforms",
         description:
-          "Add summarisation, search, copilots, or automation to an existing SaaS product.",
+          "Replace spreadsheets with one application for leads, scheduling, approvals, reporting, or inventory.",
       },
       {
-        title: "Platform re-architecture",
-        description:
-          "Evolve a growing product toward a cleaner, more scalable architecture without stopping delivery.",
-      },
-    ],
-  },
-  {
-    id: "cloud-devops",
-    eyebrow: "04 — Cloud & DevOps",
-    title: "Infrastructure you can rely on",
-    icon: Cloud,
-    summary:
-      "We set up and maintain cloud infrastructure, deployment pipelines, and monitoring so your software ships faster and stays up — with costs and security kept in check.",
-    problems: [
-      "Manual, error-prone deployments",
-      "Rising cloud costs without clear visibility",
-      "Performance issues as usage grows",
-      "Ageing systems that are hard to maintain",
-    ],
-    capabilities: [
-      "Cloud infrastructure (AWS, GCP, Azure)",
-      "DevOps & CI/CD pipelines",
-      "Infrastructure as code",
-      "Microservices architecture",
-      "System modernisation",
-      "Performance optimisation",
-      "Monitoring & observability",
-      "Application maintenance",
-    ],
-    useCases: [
-      {
-        title: "Automated delivery pipelines",
-        description:
-          "Testing, preview environments, and one-click deployments so your team ships with confidence.",
-      },
-      {
-        title: "Legacy modernisation",
-        description:
-          "Migrate monoliths or on-premise systems to modern cloud infrastructure in safe, incremental steps.",
-      },
-      {
-        title: "Cost and performance reviews",
-        description:
-          "Identify bottlenecks and wasted spend, then implement targeted improvements.",
+        title: "Customer portals",
+        description: "A secure place for your customers to manage accounts, orders, documents, and support.",
       },
     ],
   },
   {
-    id: "ai-consulting",
-    eyebrow: "05 — AI Integration & Consulting",
-    title: "A clear path from AI idea to impact",
-    icon: Compass,
+    id: "ai-agents",
+    eyebrow: "04 — AI Agents & Automation",
+    title: "AI agents built around your business.",
+    icon: Bot,
     summary:
-      "Not sure where AI fits in your business? We help you identify high-value opportunities, assess feasibility and risk, and plan an implementation that makes commercial sense.",
+      "We design AI agents and automated workflows for the specific way your business operates, connected to your data and tools. Every agent ships with evaluation tests, guardrails, cost controls, and a clear path to a human.",
     problems: [
-      "Unclear which processes would benefit from AI",
-      "Concerns about data privacy, accuracy, and cost",
-      "Choosing between models, vendors, and build vs. buy",
-      "Leadership needs a practical roadmap, not hype",
+      "Teams spend hours on repetitive, text-heavy work",
+      "Support questions are answered again and again",
+      "Knowledge is scattered across documents, tickets, and inboxes",
+      "AI pilots that work in a demo but not in production",
     ],
     capabilities: [
-      "AI opportunity assessment",
-      "Technical feasibility & prototyping",
-      "Model and vendor selection",
-      "Data readiness review",
-      "Security, privacy & risk review",
-      "Implementation roadmap",
-      "Technical consulting",
+      "AI agents & agentic workflows",
+      "Retrieval-augmented generation (RAG) with citations",
+      "Document intelligence & data extraction",
+      "CRM, helpdesk & workflow integrations",
+      "Evaluation suites & guardrails",
+      "Usage, cost & quality monitoring",
     ],
     useCases: [
       {
-        title: "AI discovery workshop",
+        title: "Support agent",
         description:
-          "A structured session to map processes, rank opportunities, and agree on a first project.",
+          "Answers customers from your approved docs with sources, and hands edge cases to your team with full context.",
       },
       {
-        title: "Proof of concept",
+        title: "Document processing",
         description:
-          "A time-boxed prototype that tests whether an AI approach works on your real data.",
+          "Extract structured data from invoices, contracts, or forms, validate it, and push it into your systems.",
       },
       {
-        title: "Architecture review",
-        description:
-          "An independent review of an existing AI or software system with prioritised recommendations.",
+        title: "Internal knowledge assistant",
+        description: "A secure assistant that answers staff questions from your company documents.",
+      },
+    ],
+  },
+  {
+    id: "maintenance",
+    eyebrow: "05 — Ongoing Development & Maintenance",
+    title: "Your product, kept healthy and improving.",
+    icon: LifeBuoy,
+    summary:
+      "Software is never finished. Our monthly plans cover monitoring, fixes, security updates, and a set amount of new feature work, so your product keeps improving without a full-time hire.",
+    problems: [
+      "No one is watching when the app goes down",
+      "Dependencies and security patches fall behind",
+      "Small bugs pile up and frustrate users",
+      "Feature requests wait because there is no developer",
+    ],
+    capabilities: [
+      "Uptime & error monitoring",
+      "Incident response",
+      "Dependency & security updates",
+      "Bug fixes",
+      "Monthly feature development",
+      "Performance & cloud cost reviews",
+      "Monthly report on what changed",
+    ],
+    useCases: [
+      {
+        title: "After a rescue",
+        description: "Keep a newly hardened app stable while you grow, with someone accountable for it.",
+      },
+      {
+        title: "Fractional engineering team",
+        description: "An experienced engineer on call for your product, for less than the cost of a hire.",
+      },
+      {
+        title: "Inherited codebase",
+        description: "Take over maintenance of an app whose original developer or agency has moved on.",
       },
     ],
   },

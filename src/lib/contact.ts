@@ -3,17 +3,18 @@ import { z } from "zod";
 /** Shared between the client form and the server action. */
 
 export const projectTypes = [
-  { value: "ai-automation", label: "AI agents & automation" },
-  { value: "custom-software", label: "Custom software / web application" },
-  { value: "saas", label: "SaaS platform or MVP" },
-  { value: "mobile", label: "Mobile application" },
-  { value: "cloud-devops", label: "Cloud & DevOps" },
-  { value: "ai-consulting", label: "AI integration & consulting" },
+  { value: "prototype-to-production", label: "Make my AI-built app production-ready" },
+  { value: "finish-and-scale", label: "Finish or scale a stalled project" },
+  { value: "custom-software", label: "Build custom software / SaaS / MVP" },
+  { value: "ai-agents", label: "AI agent or automation" },
+  { value: "maintenance", label: "Ongoing maintenance & development" },
   { value: "other", label: "Something else" },
 ] as const;
 
 export const budgets = [
-  { value: "under-10k", label: "Under $10,000" },
+  { value: "under-5k", label: "Under $5,000" },
+  { value: "5k-10k", label: "$5,000 – $10,000" },
+  { value: "monthly", label: "Monthly plan / ongoing support" },
   { value: "10k-25k", label: "$10,000 – $25,000" },
   { value: "25k-50k", label: "$25,000 – $50,000" },
   { value: "50k-100k", label: "$50,000 – $100,000" },
@@ -23,11 +24,11 @@ export const budgets = [
 
 /** Maps /services section ids to a sensible default project type. */
 export const serviceToProjectType: Record<string, (typeof projectTypes)[number]["value"]> = {
-  "ai-engineering": "ai-automation",
+  "prototype-to-production": "prototype-to-production",
+  "finish-and-scale": "finish-and-scale",
   "custom-software": "custom-software",
-  "saas-development": "saas",
-  "cloud-devops": "cloud-devops",
-  "ai-consulting": "ai-consulting",
+  "ai-agents": "ai-agents",
+  maintenance: "maintenance",
 };
 
 const projectTypeValues = projectTypes.map((p) => p.value) as [string, ...string[]];

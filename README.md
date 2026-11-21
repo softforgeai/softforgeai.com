@@ -34,14 +34,13 @@ Content lives apart from the UI, so most updates don't touch components:
 
 ## Environment variables
 
+Public contact details (email, LinkedIn, booking link) live in `src/constants/index.ts`.
+
 See `.env.example`. Anything left blank is hidden in production. In development, a dashed placeholder shows where it will appear.
 
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical URL (default `https://softforgeai.com`) |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Public business email (footer, contact page, structured data) |
-| `NEXT_PUBLIC_LINKEDIN_URL` | LinkedIn company page |
-| `NEXT_PUBLIC_CALENDAR_URL` | Optional booking link (Cal.com, Calendly…) |
 | `RESEND_API_KEY` | Server-only. Sends contact form submissions via [Resend](https://resend.com) |
 | `CONTACT_TO_EMAIL` | Where inquiries are delivered (comma-separated for several) |
 | `CONTACT_FROM_EMAIL` | Sender on a domain verified in Resend, e.g. `SoftForge AI <website@softforgeai.com>` |

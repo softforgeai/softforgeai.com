@@ -1,11 +1,12 @@
 /**
  * Central site configuration.
  *
- * Public contact details are read from environment variables so they can be
- * changed per environment without touching code. Anything left unset is
- * simply not rendered in production (and shows as a labelled placeholder in
- * development so you can see where it will appear).
+ * Public contact details (email, LinkedIn, booking link) live in
+ * src/constants/index.ts. Anything left empty or invalid is simply not
+ * rendered in production (and shows as a labelled placeholder in development).
  */
+
+import { CONTACT } from "@/constants";
 
 function clean(value: string | undefined): string | undefined {
   const trimmed = value?.trim();
@@ -36,17 +37,17 @@ export const siteConfig = {
   domain: "softforgeai.com",
   tagline: "Engineering Intelligence. Building What's Next.",
   description:
-    "SoftForge AI is an AI software development company. We build AI agents, intelligent automation, and scalable SaaS products for startups and growing businesses.",
+    "SoftForge AI makes AI-built software production-ready. We fix, secure, finish, and scale apps built with Lovable, Bolt, Cursor, and Replit, and build custom software and AI agents.",
   shortDescription:
-    "AI engineering, custom software, and cloud solutions for ambitious businesses.",
+    "Production-ready software and AI agents, built fast with AI.",
   contact: {
-    email: emailAddress(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
-    linkedin: httpsUrl(process.env.NEXT_PUBLIC_LINKEDIN_URL),
-    calendarUrl: httpsUrl(process.env.NEXT_PUBLIC_CALENDAR_URL),
+    email: emailAddress(CONTACT.email),
+    linkedin: httpsUrl(CONTACT.linkedin),
+    calendarUrl: httpsUrl(CONTACT.calendarUrl),
   },
   cta: {
-    primary: { label: "Let's Build Together", href: "/contact" },
-    secondary: { label: "Discuss Your Project", href: "/contact" },
+    primary: { label: "Book a Free Call", href: "/contact" },
+    secondary: { label: "Get a Production Audit", href: "/contact?service=prototype-to-production" },
   },
 } as const;
 

@@ -10,6 +10,9 @@ import {
   WhyUs,
 } from "@/components/sections/home";
 import { FinalCta } from "@/components/sections/FinalCta";
+import { EngagementModels } from "@/components/sections/EngagementModels";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { homeFaqs } from "@/content/home";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -25,7 +28,9 @@ export default function HomePage() {
       <WhyUs />
       <SelectedWork />
       <Process />
+      <EngagementModels />
       <TechStack />
+      <FaqSection faqs={homeFaqs} title="Questions founders ask us." />
       <FinalCta />
     </>
   );

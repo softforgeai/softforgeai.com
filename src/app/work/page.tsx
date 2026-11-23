@@ -9,7 +9,7 @@ import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata({
   title: "Our Work",
   description:
-    "SoftForge AI showcase projects: an AI-built CRM taken to production, and a production-grade AI support agent with evaluations and monitoring.",
+    "SoftForge AI showcase projects: LeadForge, a multi-tenant CRM built to production standards with a live demo, and a production-grade AI support agent.",
   path: "/work",
 });
 

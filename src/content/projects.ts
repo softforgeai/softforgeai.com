@@ -27,23 +27,36 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "leadforge-rescue",
-    title: "LeadForge: an AI-built CRM, taken to production",
-    industry: "Prototype to Production",
+    slug: "leadforge",
+    title: "LeadForge: a multi-tenant CRM, built to production standards",
+    industry: "AI-Accelerated Development",
     isDemo: true,
-    status: "in-progress",
+    status: "live",
     summary:
-      "A lead-management app generated with an AI app builder, then audited and hardened. A before-and-after case study of what we fix.",
+      "A CRM for small service businesses: Kanban pipeline, contacts, follow-ups, a website lead form and team roles. Built with AI-accelerated engineering, with the security and tests most AI-built apps skip.",
     problem:
-      "AI app builders produce working demos quickly, but the result typically ships with open database rules, keys exposed in the browser, no input validation, no tests, slow queries, and no monitoring. That's fine for a demo and dangerous with real customer data.",
+      "Small agencies, clinics and contractors track leads in spreadsheets and lose follow-ups. AI app builders can produce a CRM like this in an afternoon, but they typically ship it with database rules anyone can read, roles enforced only in the UI, open public forms, and no tests. That's fine for a demo and dangerous with real customer data.",
     solution:
-      "We generated a lead capture and nurturing CRM with an AI app builder exactly as a founder would, then ran our production-readiness audit on it. We fixed authentication and row-level security, moved secrets server-side, added validation and rate limiting, fixed the schema and slow queries, wrote end-to-end tests for critical flows, and set up CI/CD, error tracking, and backups.",
-    technologies: ["Next.js", "TypeScript", "Supabase / PostgreSQL", "Playwright", "GitHub Actions", "Sentry", "Vercel"],
-    impact: [
-      "Documented before/after audit score",
-      "Critical security issues closed, with proof",
-      "Automated tests on every critical user flow",
+      "We built LeadForge the way we build for clients. Security lives in Postgres itself: row-level security on every table, workspace isolation enforced by foreign keys, column-level permissions, and locked-down database functions. The public lead form is validated, spam-trapped and rate limited. Every guarantee is backed by automated tests that run in CI on each change, and the README maps each common AI-builder gap to the code and test that handles it.",
+    technologies: [
+      "Next.js 16",
+      "TypeScript",
+      "Supabase / PostgreSQL",
+      "Row-level security",
+      "Zod",
+      "Vitest",
+      "Playwright",
+      "GitHub Actions",
+      "Netlify",
     ],
+    impact: [
+      "23 security tests against the live database prove one company can never see another's data",
+      "56 database policy checks and 45 unit tests run on every change in CI",
+      "16 end-to-end browser tests on desktop and mobile pass against the live site",
+      "Live demo with a one-click login and realistic sample data",
+    ],
+    liveUrl: "https://crm.softforgeai.com",
+    repoUrl: "https://github.com/softforgeai/leadForgeCRM",
   },
   {
     slug: "support-agent",

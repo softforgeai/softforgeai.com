@@ -33,11 +33,11 @@ export const projects: Project[] = [
     isDemo: true,
     status: "live",
     summary:
-      "A CRM for small service businesses: Kanban pipeline, contacts, follow-ups, a website lead form and team roles. Built with AI-accelerated engineering, with the security and tests most AI-built apps skip.",
+      "A CRM for small service businesses: Kanban pipeline, contacts, follow-ups, a website lead form, team roles, in-app support tickets and a staff admin panel. Built with AI-accelerated engineering, with the security and tests most AI-built apps skip.",
     problem:
       "Small agencies, clinics and contractors track leads in spreadsheets and lose follow-ups. AI app builders can produce a CRM like this in an afternoon, but they typically ship it with database rules anyone can read, roles enforced only in the UI, open public forms, and no tests. That's fine for a demo and dangerous with real customer data.",
     solution:
-      "We built LeadForge the way we build for clients. Security lives in Postgres itself: row-level security on every table, workspace isolation enforced by foreign keys, column-level permissions, and locked-down database functions. The public lead form is validated, spam-trapped and rate limited. Every guarantee is backed by automated tests that run in CI on each change, and the README maps each common AI-builder gap to the code and test that handles it.",
+      "We built LeadForge the way we build for clients. Security lives in Postgres itself: row-level security on every table, workspace isolation enforced by foreign keys, column-level permissions, and locked-down database functions. The public lead form is validated, spam-trapped and rate limited. A staff-only admin panel covers platform analytics, every organization, a user directory, the support inbox and an audit log. Staff can \"log in as\" a customer to reproduce an issue, but only with a stated reason, a 60-minute expiry, a banner on every page and an audit trail. Every guarantee is backed by automated tests that run in CI on each change, and the README maps each common AI-builder gap to the code and test that handles it.",
     technologies: [
       "Next.js 16",
       "TypeScript",
@@ -51,8 +51,9 @@ export const projects: Project[] = [
     ],
     impact: [
       "23 security tests against the live database prove one company can never see another's data",
-      "56 database policy checks and 45 unit tests run on every change in CI",
+      "96 database policy checks and 45 unit tests run on every change in CI",
       "16 end-to-end browser tests on desktop and mobile pass against the live site",
+      "Audited, time-limited \"log in as\" support access instead of shared passwords",
       "Live demo with a one-click login and realistic sample data",
     ],
     liveUrl: "https://crm.softforgeai.com",
